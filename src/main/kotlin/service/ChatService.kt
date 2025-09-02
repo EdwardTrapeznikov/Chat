@@ -138,6 +138,21 @@ class ChatService(private val currentUserId: Int) {
         }
     }
 
+    fun sendMessageToUser(participantId: Int, text: String): Message {
+
+        val chatId = this.createChat(participantId)
+        val chat = chats[chatId]!!
+
+        val newMessage = Message(
+            id = nextMessageId++,
+            chatId = chatId,
+            senderId = currentUserId,
+            text = text
+        )
+        messages.add(newMessage)
+        return newMessage
+    }
+
     fun getAllMessages() = messages.toList()
     fun getAllChats() = chats.toMap()
 }
